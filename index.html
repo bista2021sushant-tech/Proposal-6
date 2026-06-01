@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        @import url('https://googleapis.com');
+        .font-romantic { font-family: 'Dancing Script', cursive; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        
+        /* Smooth transitions */
+        .fade-in { animation: fadeIn 1.5s ease-in forwards; }
+        .heart-beat { animation: beat 1.2s infinite; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-pink-100 to-red-100 min-h-screen font-sans overflow-x-hidden flex items-center justify-center relative">
+
+    <!-- Background Floating Hearts Canvas -->
+    <canvas id="heartsCanvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- INTERFACE 1: The Intro Reveal -->
+    <div id="interface1" class="z-10 text-center max-w-md mx-auto p-6 fade-in">
+        <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-rose-200">
+            <div class="text-6xl mb-6 heart-beat text-rose-500">❤️</div>
+            <h1 class="text-4xl font-romantic text-rose-600 mb-4 font-bold">Hey Beautiful...</h1>
+            <p class="text-gray-600 mb-8 leading-relaxed">I built something special just for you. Take a deep breath and click below when you are ready.</p>
+            <button onclick="nextInterface(1, 2)" class="bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:from-rose-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                Open My Heart
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERFACE 2: The Story & Timeline -->
+    <div id="interface2" class="z-10 text-center max-w-2xl mx-auto p-6 hidden fade-in">
+        <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-rose-200 max-h-[85vh] overflow-y-auto">
+            <h2 class="text-4xl font-romantic text-rose-600 mb-6 font-bold">Our Beautiful Journey</h2>
+            
+            <!-- Timeline Stack -->
+            <div class="space-y-8 text-left my-8">
+                <div class="border-l-4 border-rose-400 pl-4 py-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-400">The Day We Met</span>
+                    <p class="text-gray-700 font-medium mt-1">From the moment I first saw you, my world completely changed.</p>
+                </div>
+                <div class="border-l-4 border-rose-400 pl-4 py-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Our Favorite Memory</span>
+                    <p class="text-gray-700 font-medium mt-1">Every laugh shared and every small adventure made me love you more.</p>
+                </div>
+                <div class="border-l-4 border-rose-400 pl-4 py-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-400">The Moment I Knew</span>
+                    <p class="text-gray-700 font-medium mt-1">I realized I never want to spend a single day without your smile.</p>
+                </div>
+            </div>
+
+            <p class="text-gray-600 italic mb-6">Before we go any further, I have a small question...</p>
+            
+            <button onclick="nextInterface(2, 'flowers')" class="bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:from-rose-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                Pick Your Flowers ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- NEW INTERFACE: Flower Choice Interface -->
+    <div id="interfaceFlowers" class="z-10 text-center max-w-3xl mx-auto p-6 hidden fade-in">
+        <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-rose-200">
+            <h2 class="text-4xl font-romantic text-rose-600 mb-2 font-bold">A Bouquet for You</h2>
+            <p class="text-gray-600 mb-8">Every flower makes me think of you. Choose your favorite one below:</p>
+            
+            <!-- Flowers Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- White Roses Box (Main Focus) -->
+                <div onclick="selectFlower('whiteRoses', 'Pure White Roses', 'To me, white roses represent the purity, honesty, and eternal nature of my love for you. You are my perfect match.')" 
+                     class="bg-white/90 p-6 rounded-2xl border-2 border-slate-200 hover:border-rose-400 shadow-sm hover:shadow-md cursor-pointer transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="text-5xl mb-3">🤍🌹</div>
+                    <h3 class="font-semibold text-gray-800 text-lg">White Roses</h3>
+                    <p class="text-xs text-rose-500 font-medium mt-1">Pure & Eternal</p>
+                </div>
+
+                <!-- Pink Roses Box -->
+                <div onclick="selectFlower('pinkRoses', 'Blushing Pink Roses', 'Pink roses stand for the grace, elegance, and deep admiration I hold for you every single day.')" 
+                     class="bg-white/90 p-6 rounded-2xl border-2 border-slate-200 hover:border-rose-400 shadow-sm hover:shadow-md cursor-pointer transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="text-5xl mb-3">🌸🌹</div>
+                    <h3 class="font-semibold text-gray-800 text-lg">Pink Roses</h3>
+                    <p class="text-xs text-pink-500 font-medium mt-1">Grace & Admiration</p>
+                </div>
+
+                <!-- Mixed White Lily Bouquet Box -->
+                <div onclick="selectFlower('lilies', 'Elegant White Lilies', 'Lilies reflect your radiant beauty and the peace you brought into my life from the moment we met.')" 
+                     class="bg-white/90 p-6 rounded-2xl border-2 border-slate-200 hover:border-rose-400 shadow-sm hover:shadow-md cursor-pointer transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="text-5xl mb-3">💐🤍</div>
+                    <h3 class="font-semibold text-gray-800 text-lg">White Lilies</h3>
+                    <p class="text-xs text-emerald-600 font-medium mt-1">Beauty & Peace</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Message Card (Appears after selecting a flower) -->
+            <div id="flowerNote" class="hidden bg-rose-50/70 border border-rose-200 rounded-2xl p-5 mb-8 fade-in text-center max-w-lg mx-auto">
+                <h4 id="noteTitle" class="font-bold text-rose-700 mb-2"></h4>
+                <p id="noteText" class="text-gray-700 text-sm italic leading-relaxed"></p>
+            </div>
+            
+            <button id="flowerNextBtn" onclick="nextInterface('flowers', 3)" class="hidden bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:from-rose-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 mx-auto cursor-pointer">
+                The Final Step ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERFACE 3: The Big Question -->
+    <div id="interface3" class="z-10 text-center max-w-lg mx-auto p-6 hidden fade-in">
+        <div class="bg-white/90 backdrop-blur-md rounded-3xl p-10 shadow-2xl border-2 border-rose-300 relative">
+            <div id="proposalContent">
+                <div class="text-7xl mb-4">💍</div>
+                <h2 class="text-5xl font-romantic text-rose-600 mb-6 font-bold">Will you marry me?</h2>
+                <p class="text-gray-600 mb-10">You are my today, my tomorrow, and my forever.</p>
+                
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6 relative min-h-[60px]">
+                    <button onclick="celebrateSuccess()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg px-10 py-3 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300 order-1 sm:order-none cursor-pointer">
+                        YES!
+                    </button>
+                    <button id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()" class="bg-gray-400 text-white font-semibold text-lg px-8 py-3 rounded-full shadow-md absolute sm:relative transition-all duration-200 ease-out z-50 cursor-pointer">
+                        No
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Success Screen Container -->
+            <div id="successScreen" class="hidden fade-in text-center">
+                <div class="text-7xl mb-4">🎉🥂✨</div>
+                <h2 class="text-5xl font-romantic text-emerald-600 mb-4 font-bold">She Said Yes!</h2>
+                <p class="text-gray-700 text-lg mb-4">I am the happiest person alive! I love you forever! ❤️</p>
+                <div class="text-xs text-rose-400 tracking-widest uppercase font-bold animate-bounce mt-6">Our forever begins now</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // Screen Navigation Logic
+        function nextInterface(current, next) {
+            // Capitalization mapping helper for IDs
+            const currentId = (typeof current === 'string') ? 'interfaceFlowers' : `interface${current}`;
+
